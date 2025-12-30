@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+</head>
+
+<body>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 25px 20px;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2 {
+    font-size: 26px;
+    margin-bottom: 35px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.sidebar ul li:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar ul li.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.main {
+    flex: 1;
+    padding: 35px;
+}
+
+.top-bar {
+    background-color: white;
+    padding: 22px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.top-bar select,
+.top-bar input {
+    padding: 11px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.top-bar select:focus,
+.top-bar input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.top-bar button {
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.top-bar button:hover {
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.5);
+}
+
+table {
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    border-collapse: collapse;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+th {
+    padding: 16px 18px;
+    text-align: left;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px 18px;
+    text-align: left;
+    color: #555;
+    font-size: 14px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #27ae60, #229954);
+    box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+}
+
+.btn:hover {
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.5);
+}
+
+.btn.delete {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+}
+
+.btn.delete:hover {
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.5);
+}
+
+.add-btn {
+    margin-left: auto;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+.add-btn:hover {
+    box-shadow: 0 6px 18px rgba(52, 152, 219, 0.5);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .top-bar {
+        padding: 18px;
+    }
+
+    .top-bar form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+    </style>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>Inventory </h2>
+        <ul>
+            <li class="active">Products</li>
+            
+        </ul>
+    </aside>
+
+    <main class="main">
+
+        <div class="top-bar">
+            <form method="get">
+                <select name="category">
+                    <option value="">All</option>
+                    {% for c in categories %}
+                        <option value="{{ c.name }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="text" name="search" placeholder="Search products...">
+                <a href="{{ url_for('add_product') }}" class="add-btn">
+            + Add Product
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.price }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>
+                        <a class="btn"
+                           href="{{ url_for('edit_product', id=product.id) }}">
+                           Edit
+                        </a>
+                        
+                        <a class="btn"
+                           href="{{ url_for('delete_product', id=product.id) }}"
+                           onclick="return confirm('Are you sure?')">
+                           Delete
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+
+    </main>
+</div>
+
+</body>
+</html>

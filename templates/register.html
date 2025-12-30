@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background elements */
+body::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -250px;
+    right: -250px;
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    bottom: -200px;
+    left: -200px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-30px) scale(1.05);
+    }
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    width: 420px;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.6s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    border-radius: 20px 20px 0 0;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2d3436;
+    font-size: 28px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.login-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #636e72;
+    font-size: 14px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    background: white;
+    padding: 0 5px;
+    z-index: 2;
+}
+
+/* Icon positioning */
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #777;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.login-container input,
+.login-container select {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: white;
+    color: #2d3436;
+}
+
+.login-container select {
+    padding: 14px 15px 14px 45px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23777' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+}
+
+.login-container input:focus,
+.login-container select:focus,
+.login-container input:not(:placeholder-shown) {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.login-container input:focus ~ label,
+.login-container input:not(:placeholder-shown) ~ label {
+    top: -10px;
+    font-size: 12px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.input-group:focus-within i {
+    color: #667eea;
+    transform: translateY(-50%) scale(1.15);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.login-container button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.login-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+}
+
+.login-container button:hover::before {
+    left: 100%;
+}
+
+.login-container button:active {
+    transform: translateY(0);
+}
+
+/* Loading state */
+.login-container button.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.login-container button.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bottom-text {
+    margin-top: 22px;
+    font-size: 15px;
+    color: #636e72;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.bottom-text a {
+    color: #667eea;
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.bottom-text a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.4s ease;
+}
+
+.bottom-text a:hover::after {
+    width: 100%;
+}
+
+.bottom-text a:hover {
+    color: #764ba2;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .login-container {
+        width: 100%;
+        padding: 30px 25px;
+        border-radius: 15px;
+    }
+
+    .login-container h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .login-container input,
+    .login-container select {
+        padding: 12px 13px 12px 40px;
+        font-size: 14px;
+    }
+
+    .login-container button {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+/* Success animation */
+@keyframes success {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.login-container.success {
+    animation: success 0.5s ease;
+}
+    </style>
+
+<div class="login-container">
+    <h2>Register</h2>
+
+    <form method="POST" action="/register">
+
+        <div class="input-group">
+            <input type="text" name="name" placeholder=" " required>
+            <i class="fas fa-user"></i>
+            <label>Full Name</label>
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder=" " required>
+            <i class="fas fa-user-circle"></i>
+            <label>Username</label>
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" placeholder=" " required>
+            <i class="fas fa-envelope"></i>
+            <label>Email Address</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder=" " required>
+            <i class="fas fa-lock"></i>
+            <label>Password</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="confirm_password" placeholder=" " required>
+            <i class="fas fa-lock"></i>
+            <label>Confirm Password</label>
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-briefcase"></i>
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="admin">Admin</option>
+                <option value="manager">Production Manager</option>
+                <option value="staff">Staff</option>
+            </select>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="bottom-text">
+        Already have an account?
+        <a href="/">Sign In</a>
+    </p>
+</div>
+
+</body>
+</html>
